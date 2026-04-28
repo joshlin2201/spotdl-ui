@@ -1,0 +1,89 @@
+name: Build Desktop Apps
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install spotdl pyinstaller
+
+      - name: Build .app
+        run: |
+          source .venv/bin/activate
+          pyinstaller spotdl-app.spec --noconfirm --clean
+
+      - name: Create DMG
+        run: |
+          hdiutil create -volname "spotDL" -srcfolder dist/spotDL.app -ov -format UDZO dist/spotDL-mac.dmg
+
+      - name: Upload Mac artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spotDL-mac
+          path: dist/spotDL-mac.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv\Scripts\activate
+          pip install spotdl pyinstaller
+
+      - name: Build .exe
+        run: |
+          .venv\Scripts\activate
+          pyinstaller spotdl-app.spec --noconfirm --clean
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spotDL-windows
+          path: dist/spotDL.exe
+
+  release:
+    needs: [build-mac, build-windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/spotDL-mac/spotDL-mac.dmg
+            artifacts/spotDL-windows/spotDL.exe
+          body: |
+            ## Download spotDL
+
+            **Mac**: Download `spotDL-mac.dmg`, open it, drag spotDL to Applications.
+            **Windows**: Download `spotDL.exe`, double-click to run.
+
+            First launch will ask for your free Spotify API credentials from [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard).

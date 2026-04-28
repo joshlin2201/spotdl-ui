@@ -5,6 +5,22 @@ Paste a Spotify link, click Download. That's it.
 
 ---
 
+## Easiest Way: Download the App
+
+No install needed. Just download, double-click, and go.
+
+| Platform | Download |
+|----------|----------|
+| **Mac** | [spotDL-mac.dmg](https://github.com/joshlin2201/spotdl-ui/releases/latest/download/spotDL-mac.dmg) |
+| **Windows** | [spotDL.exe](https://github.com/joshlin2201/spotdl-ui/releases/latest/download/spotDL.exe) |
+
+**Mac**: Open the DMG, drag spotDL to Applications, double-click to run.
+**Windows**: Download the .exe, double-click to run. If Windows warns you, click "More info" then "Run anyway".
+
+On first launch, it will ask for your free Spotify credentials (see below).
+
+---
+
 ## Before You Start (both Mac and Windows)
 
 You need a free Spotify developer account. This takes about 60 seconds:

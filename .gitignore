@@ -23,3 +23,8 @@ Thumbs.db
 # spotdl cache
 .spotipy/
 temp/
+
+# PyInstaller build output
+build/
+dist/
+*.spec.bak

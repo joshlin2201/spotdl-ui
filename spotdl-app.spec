@@ -56,10 +56,23 @@ hidden_imports = spotdl_imports + [
     'curl_cffi',
 ]
 
-# Data files: our custom web UI
+# Locate package data directories
+import importlib
+def pkg_data(pkg_name, subdir=''):
+    """Get (src, dest) tuple for package data files."""
+    mod = importlib.import_module(pkg_name)
+    pkg_dir = os.path.dirname(mod.__file__)
+    src = os.path.join(pkg_dir, subdir) if subdir else pkg_dir
+    dest = os.path.join(pkg_name.replace('.', os.sep), subdir) if subdir else pkg_name.replace('.', os.sep)
+    return (src, dest)
+
+# Data files: custom web UI + package data that PyInstaller misses
 datas = [
     ('web-ui/index.html', 'web-ui'),
     ('web-ui/favicon.ico', 'web-ui'),
+    pkg_data('pykakasi', 'data'),       # Japanese transliteration dictionaries
+    pkg_data('certifi'),                 # CA certificates
+    pkg_data('ytmusicapi', 'locales'),   # ytmusicapi translation files
 ]
 
 a = Analysis(

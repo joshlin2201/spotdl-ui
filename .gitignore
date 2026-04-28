@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# spotdl runtime
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.wav
+*.opus
+*.lrc
+*.m3u
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with credentials (users create their own)
+# config.json is at ~/.spotdl/ not here
+
+# spotdl cache
+.spotipy/
+temp/
